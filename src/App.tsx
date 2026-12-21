@@ -1,44 +1,47 @@
-import Footer from "./component/molecules/Footer";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./pages/Home";
-import Boid from "./pages/Boid";
-import RubiksCube from "./pages/RubiksCube";
-import MA5 from "./pages/MA5";
-import Keith from "./pages/Keith";
-import Thermo from "./pages/Thermo";
-import SFC from "./pages/SFC";
-import About from "./pages/About";
-import Header from "./component/molecules/Header";
+import { Route, Routes } from "react-router-dom";
 import { styled } from "styled-components";
-import KifuVis from "./pages/KifuVis";
-import Mother from "./pages/Mother";
-import Climatic from "./pages/Climatic";
+import Footer from "./component/molecules/Footer";
+import Header from "./component/molecules/Header";
+import { origin, pages } from "./routes";
+
+function Page({ page }: { page: (typeof pages)[number] }) {
+  const { path, component: Content, description } = page;
+  const title = path === "/" ? page.title : `${page.title} | Yuta Morofuji`;
+  const imagePath = path === "/" || path === "/About" ? "/Climatic" : path;
+  const image = `${origin}/tile${imagePath}-tile.jpg`;
+
+  return (
+    <>
+      <title>{title}</title>
+      <link rel="canonical" href={origin + path} />
+      <meta name="description" content={description} />
+      <meta property="og:url" content={origin + path} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={image} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <Content />
+    </>
+  );
+}
 
 function App() {
   return (
-    <BrowserRouter>
-      <Wrapper>
-        <Header />
-        <Routes>
-          <Route path={`/`} element={<Home />} />
-          <Route path={`/About/`} element={<About />} />
-          <Route path={`/Climatic/`} element={<Climatic />} />
-          <Route path={`/Mother/`} element={<Mother />} />
-          <Route path={`/KifuVis/`} element={<KifuVis />} />
-          <Route path={`/Boid/`} element={<Boid />} />
-          <Route path={`/Keith/`} element={<Keith />} />
-          <Route path={`/MA5/`} element={<MA5 />} />
-          <Route path={`/RubiksCube/`} element={<RubiksCube />} />
-          <Route path={`/Thermo/`} element={<Thermo />} />
-          <Route path={`/SFC/`} element={<SFC />} />
-          <Route
-            path="*"
-            element={<span style={{ fontSize: "48px" }}>404 Not Found</span>}
-          />
-        </Routes>
-        <Footer />
-      </Wrapper>
-    </BrowserRouter>
+    <Wrapper>
+      <Header />
+      <Routes>
+        {pages.map((page) => (
+          <Route key={page.path} path={page.path} element={<Page page={page} />} />
+        ))}
+        <Route
+          path="*"
+          element={<span style={{ fontSize: "48px" }}>404 Not Found</span>}
+        />
+      </Routes>
+      <Footer />
+    </Wrapper>
   );
 }
 
