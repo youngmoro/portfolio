@@ -52,7 +52,7 @@ const About = () => {
       <a href="https://nsketch.com/">
         <Row gap={12}>
           <ItemText>
-            <LinkIcon>N sketch</LinkIcon>
+            <LinkIcon as="span">N sketch</LinkIcon>
           </ItemText>
           <ItemText>2022.3 - 2024.3</ItemText>
         </Row>
@@ -60,7 +60,7 @@ const About = () => {
       <a href="https://spnc.jp/">
         <Row>
           <ItemText>
-            <LinkIcon>CANOPUS</LinkIcon>
+            <LinkIcon as="span">CANOPUS</LinkIcon>
           </ItemText>
           <ItemText>2021.1 - 2021.9</ItemText>
         </Row>

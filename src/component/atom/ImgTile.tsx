@@ -15,7 +15,7 @@ const ImgTile = ({
   priority?: boolean;
 }) => {
   return (
-    <Link to={`./${name}`}>
+    <Link to={`/${name}`}>
       <ImgBox>
         <img
           src={`/tile/${name}-tile.webp`}
